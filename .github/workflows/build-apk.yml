@@ -1,6 +1,6 @@
 name: Build & Publish Free APK
 
-on:
+on:uses: android-actions/setup-android@v3
   push:
     branches:
       - main
