@@ -1,0 +1,295 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Public/social profile, privacy mode, level badge status, and real database counters for an S S Mingle Chat user (no PII).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "Display name shown on profile and posts." },
+        "handle": { "type": "string", "description": "Social handle starting with @." },
+        "bio": { "type": "string", "description": "Profile bio text." },
+        "city": { "type": "string", "description": "City label." },
+        "initials": { "type": "string", "description": "Avatar initials." },
+        "avatarColorHex": { "type": "integer", "description": "ARGB seed color." },
+        "dpUri": { "type": "string", "description": "Optional custom profile picture URI." },
+        "privacyMode": { "type": "string", "enum": ["PRIVATE", "PUBLIC"], "description": "Privacy mode controlling post/story/reel and message access." },
+        "viralBadgeAwarded": { "type": "boolean", "description": "True only once Level 3 challenges are completed." },
+        "friendsCount": { "type": "integer", "description": "Live count of accepted non-blocked friends." },
+        "postsCount": { "type": "integer", "description": "Live count of published posts." },
+        "reelsCount": { "type": "integer", "description": "Live count of published reels." },
+        "viewsCount": { "type": "integer", "description": "Live deduplicated view count across user posts and reels." },
+        "likesCount": { "type": "integer", "description": "Live deduplicated like count across user posts and reels." },
+        "commentsCount": { "type": "integer", "description": "Live comment count across user posts and reels." },
+        "storyViewsCount": { "type": "integer", "description": "Live deduplicated story viewer count across user stories." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "handle",
+        "bio",
+        "city",
+        "initials",
+        "avatarColorHex",
+        "privacyMode",
+        "viralBadgeAwarded",
+        "friendsCount",
+        "postsCount",
+        "reelsCount",
+        "viewsCount",
+        "likesCount",
+        "commentsCount",
+        "storyViewsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FriendRecord": {
+      "title": "FriendRecord",
+      "description": "Accepted friend entry stored under a user's friends subcollection.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "friendUid": { "type": "string" },
+        "name": { "type": "string" },
+        "handle": { "type": "string" },
+        "bio": { "type": "string" },
+        "initials": { "type": "string" },
+        "avatarColorHex": { "type": "integer" },
+        "presence": { "type": "string", "enum": ["ONLINE", "NEARBY", "OFFLINE"] },
+        "mutualFriends": { "type": "integer" },
+        "distanceLabel": { "type": "string" },
+        "supportsNearbyMesh": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "friendUid", "name", "handle", "initials", "avatarColorHex", "presence", "mutualFriends", "distanceLabel", "supportsNearbyMesh", "createdAt"]
+    },
+    "FriendRequestRecord": {
+      "title": "FriendRequestRecord",
+      "description": "Incoming or outgoing friend request scoped to a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "peerUid": { "type": "string" },
+        "peerName": { "type": "string" },
+        "peerHandle": { "type": "string" },
+        "peerBio": { "type": "string" },
+        "peerInitials": { "type": "string" },
+        "avatarColorHex": { "type": "integer" },
+        "direction": { "type": "string", "enum": ["INCOMING", "OUTGOING"] },
+        "note": { "type": "string" },
+        "supportsNearbyMesh": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "peerUid", "peerName", "peerHandle", "peerInitials", "avatarColorHex", "direction", "note", "supportsNearbyMesh", "createdAt"]
+    },
+    "BlockedUserRecord": {
+      "title": "BlockedUserRecord",
+      "description": "Persistently blocked user record under /users/{userId}/blocked.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "blockedUid": { "type": "string" },
+        "blockedName": { "type": "string" },
+        "blockedHandle": { "type": "string" },
+        "blockedInitials": { "type": "string" },
+        "avatarColorHex": { "type": "integer" },
+        "blockedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "blockedUid", "blockedName", "blockedHandle", "blockedInitials", "avatarColorHex", "blockedAt"]
+    },
+    "SocialPost": {
+      "title": "SocialPost",
+      "description": "Post or Reel document with privacy visibility, friend access list, and live counters.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorInitials": { "type": "string" },
+        "avatarColorHex": { "type": "integer" },
+        "transportTag": { "type": "string" },
+        "content": { "type": "string" },
+        "mediaUri": { "type": "string" },
+        "mediaResName": { "type": "string" },
+        "videoFlag": { "type": "boolean" },
+        "postType": { "type": "string", "enum": ["POST", "REEL"] },
+        "reelAudioLabel": { "type": "string" },
+        "reelDurationLabel": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PRIVATE", "PUBLIC"] },
+        "friendViewerUids": { "type": "array" },
+        "likeCount": { "type": "integer" },
+        "viewCount": { "type": "integer" },
+        "commentCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "authorInitials", "avatarColorHex", "transportTag", "content", "videoFlag", "postType", "visibility", "friendViewerUids", "likeCount", "viewCount", "commentCount", "createdAt", "updatedAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Unique like record keyed by viewerUid to prevent duplicate likes.",
+      "type": "object",
+      "properties": {
+        "viewerUid": { "type": "string" },
+        "postAuthorId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["viewerUid", "postAuthorId", "createdAt"]
+    },
+    "PostView": {
+      "title": "PostView",
+      "description": "Unique view record keyed by viewerUid to prevent misleading repeated view counts.",
+      "type": "object",
+      "properties": {
+        "viewerUid": { "type": "string" },
+        "postAuthorId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["viewerUid", "postAuthorId", "createdAt"]
+    },
+    "PostCommentRecord": {
+      "title": "PostCommentRecord",
+      "description": "Comment on a post or reel.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorInitials": { "type": "string" },
+        "postAuthorId": { "type": "string" },
+        "postVisibility": { "type": "string", "enum": ["PRIVATE", "PUBLIC"] },
+        "friendViewerUids": { "type": "array" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorInitials", "postAuthorId", "postVisibility", "friendViewerUids", "text", "createdAt"]
+    },
+    "StoryRecord": {
+      "title": "StoryRecord",
+      "description": "24-hour story with expiration timestamp, privacy mode, and live view count.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorInitials": { "type": "string" },
+        "avatarColorHex": { "type": "integer" },
+        "caption": { "type": "string" },
+        "mediaUri": { "type": "string" },
+        "mediaResName": { "type": "string" },
+        "videoFlag": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["PRIVATE", "PUBLIC"] },
+        "friendViewerUids": { "type": "array" },
+        "viewCount": { "type": "integer" },
+        "createdAtMillis": { "type": "integer" },
+        "expiresAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorInitials", "avatarColorHex", "caption", "videoFlag", "visibility", "friendViewerUids", "viewCount", "createdAtMillis", "expiresAtMillis", "createdAt"]
+    },
+    "StoryViewerRecord": {
+      "title": "StoryViewerRecord",
+      "description": "Deduplicated viewers list for each story.",
+      "type": "object",
+      "properties": {
+        "viewerUid": { "type": "string" },
+        "viewerName": { "type": "string" },
+        "viewerInitials": { "type": "string" },
+        "storyAuthorId": { "type": "string" },
+        "storyVisibility": { "type": "string", "enum": ["PRIVATE", "PUBLIC"] },
+        "friendViewerUids": { "type": "array" },
+        "viewedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["viewerUid", "viewerName", "viewerInitials", "storyAuthorId", "storyVisibility", "friendViewerUids", "viewedAt"]
+    },
+    "ChatThreadRecord": {
+      "title": "ChatThreadRecord",
+      "description": "Direct chat or Message Request thread supporting privacy and blocking.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "peerUid": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "peerName": { "type": "string" },
+        "peerHandle": { "type": "string" },
+        "peerInitials": { "type": "string" },
+        "peerAvatarColorHex": { "type": "integer" },
+        "peerPresence": { "type": "string", "enum": ["ONLINE", "NEARBY", "OFFLINE"] },
+        "supportsNearbyMesh": { "type": "boolean" },
+        "threadStatus": { "type": "string", "enum": ["ACTIVE", "MESSAGE_REQUEST", "BLOCKED"] },
+        "blockedByUid": { "type": "string" },
+        "unreadCount": { "type": "integer" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageTimeLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "peerUid", "participantUids", "peerName", "peerHandle", "peerInitials", "peerAvatarColorHex", "peerPresence", "supportsNearbyMesh", "threadStatus", "unreadCount", "lastMessageText", "lastMessageTimeLabel", "createdAt", "updatedAt"]
+    },
+    "ChatMessageRecord": {
+      "title": "ChatMessageRecord",
+      "description": "Individual chat message inside a thread.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "text": { "type": "string" },
+        "channel": { "type": "string", "enum": ["ONLINE_CLOUD_RELAY", "GOOGLE_NEARBY_P2P", "QUEUED_OUTBOX"] },
+        "sentAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "participantUids", "text", "channel", "sentAtMillis", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User profile, privacy preference, viral badge flag, and live database counters."
+    },
+    "/users/{userId}/friends/{friendId}": {
+      "schema": { "$ref": "#/entities/FriendRecord" },
+      "description": "Accepted friends list for the user."
+    },
+    "/users/{userId}/friendRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequestRecord" },
+      "description": "Incoming and outgoing friend requests."
+    },
+    "/users/{userId}/blocked/{blockedUserId}": {
+      "schema": { "$ref": "#/entities/BlockedUserRecord" },
+      "description": "Persistently blocked users list."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/SocialPost" },
+      "description": "Posts and Reels with privacy visibility and live counters."
+    },
+    "/posts/{postId}/likes/{viewerUid}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Unique like document per viewerUid to prevent duplicate likes."
+    },
+    "/posts/{postId}/views/{viewerUid}": {
+      "schema": { "$ref": "#/entities/PostView" },
+      "description": "Unique view document per viewerUid to prevent repeated misleading view counts."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostCommentRecord" },
+      "description": "Comments on a post or reel."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/StoryRecord" },
+      "description": "24-hour expiring stories."
+    },
+    "/stories/{storyId}/viewers/{viewerUid}": {
+      "schema": { "$ref": "#/entities/StoryViewerRecord" },
+      "description": "Deduplicated viewers list for each story."
+    },
+    "/chats/{threadId}": {
+      "schema": { "$ref": "#/entities/ChatThreadRecord" },
+      "description": "Direct chats, Message Requests, and blocked chat state."
+    },
+    "/chats/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessageRecord" },
+      "description": "Messages belonging to a chat thread."
+    }
+  }
+}

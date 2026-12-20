@@ -1,0 +1,6 @@
+{
+  "name": "S M Mingle Chat",
+  "description": "Modern black and dark blue social networking app with feed, 24h stories, Bengali profile labels, voice calls, and automatic online/Nearby offline messaging architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

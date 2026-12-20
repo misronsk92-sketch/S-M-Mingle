@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">S M Mingle Chat</string>
+    <string name="nav_feed">Feed</string>
+    <string name="nav_chats">Chats</string>
+    <string name="nav_friends">Friends</string>
+    <string name="nav_profile">Profile</string>
+    <string name="bengali_friends">বন্ধু</string>
+    <string name="bengali_friend_requests">বন্ধুকে রিকোয়েস্ট</string>
+    <string name="bengali_create_title">তৈরি করুন</string>
+    <string name="bengali_create_post">পোস্ট</string>
+    <string name="bengali_create_story">স্টোরি</string>
+    <string name="bengali_create_reels">রিলস</string>
+    <string name="mode_auto_online">Online Cloud</string>
+    <string name="mode_auto_nearby">Nearby P2P</string>
+    <string name="mode_offline_queued">Offline Queue</string>
+    <string name="voice_call_prototype_note">Prototype UI: live voice stream requires WebRTC backend or device-to-device P2P socket</string>
+</resources>
