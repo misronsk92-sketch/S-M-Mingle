@@ -1,7 +1,6 @@
-name: Build & Publish Free APK
-
-on:uses:
+name: Build & Publish Free AP
   push:
+on:
     branches:
       - main
       - master
@@ -16,7 +15,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: uses: android-actions/setup-android@v4
+        uses: uses: actions/checkout@v4
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
